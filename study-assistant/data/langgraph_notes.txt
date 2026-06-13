@@ -1,0 +1,67 @@
+# LangGraph Notes
+
+## 1. What is LangGraph?
+LangGraph is a framework for building applications with language models using graph-based workflows. A graph is made of nodes and edges. Each node performs one step, and each edge decides what happens next.
+
+LangGraph is useful when an AI application needs more structure than a simple chain. It can support loops, conditional routing, memory, tool use, and multi-step reasoning workflows.
+
+## 2. Core Concepts
+A LangGraph application usually has three important parts: state, nodes, and edges.
+
+State is the shared data that moves through the graph. It may include the user question, retrieved documents, generated answers, conversation history, or error messages.
+
+Nodes are functions that receive the current state and return an updated state. For example, one node may retrieve documents, another node may generate an answer, and another node may check if the answer is good enough.
+
+Edges connect nodes together. A normal edge always sends the workflow to the next node. A conditional edge chooses the next node based on the current state.
+
+## 3. Why Use LangGraph for RAG?
+LangGraph is useful for RAG because RAG often needs several steps. A simple RAG workflow may retrieve documents and generate an answer. A better workflow may also grade retrieved documents, rewrite the question, retry retrieval, or check the final answer.
+
+With LangGraph, these steps can be represented clearly as a graph. This makes the application easier to debug and improve.
+
+## 4. Simple RAG Graph Design
+A simple LangGraph RAG assistant can use the following flow:
+
+1. Receive the user question.
+2. Retrieve relevant notes from a vector database.
+3. Generate an answer using the retrieved notes.
+4. Return the answer to the user.
+
+A more advanced graph can add a decision step:
+
+1. Receive the question.
+2. Retrieve documents.
+3. Check whether the documents are relevant.
+4. If relevant, generate an answer.
+5. If not relevant, rewrite the question and retrieve again.
+6. Return the final answer.
+
+## 5. Example State Fields
+A useful state for a study assistant may contain:
+
+- question: the original user question
+- rewritten_question: an improved version of the question, if needed
+- documents: retrieved notes from the vector database
+- answer: the final generated answer
+- attempts: number of retrieval attempts
+
+## 6. Good Node Design
+Each node should do one clear task. For example, do not combine retrieval, answer generation, and answer grading in one large function. Small nodes are easier to test and improve.
+
+Good node examples:
+
+- retrieve_documents
+- generate_answer
+- grade_documents
+- rewrite_question
+- return_final_answer
+
+## 7. Debugging LangGraph Apps
+When debugging a LangGraph app, check the state after each node. Confirm that the question is correct, the retrieved documents are relevant, and the generated answer uses the retrieved context.
+
+If the graph loops forever, add a maximum number of attempts. If retrieval is weak, improve chunking, embeddings, or the query rewrite step.
+
+## 8. Best Practices
+Keep the graph simple at first. Start with a basic retrieve-and-answer workflow. After it works, add grading, query rewriting, or memory.
+
+Use clear node names. Keep state fields easy to understand. Test each node separately before testing the full graph.

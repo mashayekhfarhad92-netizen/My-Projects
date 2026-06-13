@@ -1,0 +1,62 @@
+# RAG Notes
+
+## 1. What is RAG?
+RAG stands for Retrieval-Augmented Generation. It is a technique where an application retrieves relevant information from external documents before asking a language model to generate an answer.
+
+Instead of relying only on the model's internal knowledge, RAG gives the model extra context. This helps the model answer questions about private files, course notes, company documents, or recent information.
+
+## 2. Basic RAG Workflow
+A simple RAG system has two main phases: indexing and answering.
+
+During indexing, documents are loaded, split into chunks, converted into embeddings, and stored in a vector database.
+
+During answering, the user asks a question. The question is converted into an embedding. The vector database finds similar chunks. The language model receives the question and the retrieved chunks, then generates an answer.
+
+## 3. Document Loading
+Document loading means reading source files into the application. Files may be text files, PDFs, Markdown files, web pages, or other formats.
+
+For a study assistant project, useful files might include course notes, summaries, exercises, and definitions.
+
+## 4. Text Splitting
+Text splitting breaks long documents into smaller chunks. Chunks should be large enough to contain useful meaning but small enough to retrieve accurately.
+
+If chunks are too small, they may lose context. If chunks are too large, retrieval may return too much irrelevant text.
+
+A common starting point is a chunk size of 500 to 1000 characters with some overlap between chunks.
+
+## 5. Embeddings
+Embeddings are numerical representations of text. Texts with similar meanings should have similar embeddings.
+
+In RAG, both document chunks and user questions are converted into embeddings. The vector database compares these embeddings to find relevant chunks.
+
+## 6. Vector Database
+A vector database stores embeddings and their related text. When a user asks a question, the vector database returns the most similar chunks.
+
+ChromaDB is a common local vector database for beginner RAG projects. It is easy to use and works well for small projects.
+
+## 7. Retrieval
+Retrieval is the process of finding relevant chunks for a user question. The quality of retrieval strongly affects the quality of the final answer.
+
+Good retrieval depends on good chunking, good embeddings, useful metadata, and clear user questions.
+
+## 8. Generation
+Generation is the step where the language model writes the final answer. The prompt should tell the model to answer using the retrieved context.
+
+A good RAG prompt should include:
+
+- the user question
+- the retrieved context
+- instructions to avoid guessing
+- instructions to say when the answer is not found in the notes
+
+## 9. Common RAG Problems
+One common problem is irrelevant retrieval. This happens when the vector database returns chunks that do not answer the question.
+
+Another problem is hallucination. This happens when the model gives an answer that is not supported by the retrieved notes.
+
+A third problem is poor chunking. Bad chunks can make retrieval less accurate.
+
+## 10. Improving a RAG System
+To improve a RAG system, test it with real questions. Look at the retrieved chunks before looking at the final answer.
+
+If the chunks are bad, improve loading, splitting, embeddings, or metadata. If the chunks are good but the answer is bad, improve the prompt or generation model.

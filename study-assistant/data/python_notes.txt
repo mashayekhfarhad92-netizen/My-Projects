@@ -1,0 +1,118 @@
+# Python Notes
+
+## 1. Python Basics
+Python is a high-level programming language known for readable syntax. It is commonly used for web development, data science, automation, AI, and scripting.
+
+Python code is usually organized into variables, functions, classes, modules, and packages.
+
+## 2. Variables
+A variable stores a value. Python does not require explicit type declarations.
+
+Example:
+
+name = "Study Assistant"
+version = 1
+is_active = True
+
+Variables should have clear names. Good names make code easier to read and maintain.
+
+## 3. Data Types
+Common Python data types include strings, integers, floats, booleans, lists, dictionaries, tuples, and sets.
+
+A string stores text. An integer stores a whole number. A float stores a decimal number. A boolean stores True or False.
+
+A list stores ordered values. A dictionary stores key-value pairs.
+
+## 4. Lists
+A list is used to store multiple items in order.
+
+Example:
+
+notes = ["python", "rag", "langgraph"]
+
+You can add items to a list with append. You can loop over a list with a for loop.
+
+## 5. Dictionaries
+A dictionary stores data as key-value pairs.
+
+Example:
+
+state = {
+    "question": "What is RAG?",
+    "documents": [],
+    "answer": ""
+}
+
+Dictionaries are useful for representing structured data. In LangGraph projects, the graph state is often similar to a dictionary.
+
+## 6. Functions
+A function is a reusable block of code. Functions help keep code organized.
+
+Example:
+
+def greet(name):
+    return f"Hello, {name}!"
+
+A good function should do one clear task. Function names should describe what the function does.
+
+## 7. Type Hints
+Type hints describe the expected types of variables, function parameters, and return values.
+
+Example:
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+Type hints make code easier to understand and can help catch mistakes earlier.
+
+## 8. Classes
+A class is a blueprint for creating objects. Classes are useful when data and behavior belong together.
+
+Example:
+
+class Document:
+    def __init__(self, text: str, source: str):
+        self.text = text
+        self.source = source
+
+Classes are common in larger Python applications, but beginner projects can often start with functions and dictionaries.
+
+## 9. Modules and Imports
+A module is a Python file that contains code. You can import code from one module into another.
+
+Example:
+
+from dotenv import load_dotenv
+
+Imports help organize projects into multiple files. A RAG project may have separate files for loading documents, building the vector database, defining the graph, and running the app.
+
+## 10. Environment Variables
+Environment variables store configuration values outside the source code. They are useful for API keys and secrets.
+
+A common pattern is to put secrets in a .env file and load them with python-dotenv.
+
+Never commit API keys to GitHub.
+
+## 11. Error Handling
+Python uses try and except blocks to handle errors.
+
+Example:
+
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    result = None
+
+Good error handling helps an application fail safely and gives useful messages when something goes wrong.
+
+## 12. Project Structure
+A simple Python RAG project can use this structure:
+
+study-assistant/
+    data/
+    src/
+    .env
+    pyproject.toml
+    README.md
+
+The data folder stores notes. The src folder stores Python source code. The pyproject.toml file stores project metadata and dependencies.
