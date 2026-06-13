@@ -1,7 +1,7 @@
 [project]
 name = "mlflow-soh"
 version = "0.1.0"
-description = "Add your description here"
+description = "Battery BMS state-of-health estimation project using MLflow"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -11,3 +11,10 @@ dependencies = [
     "pandas>=2.3.3",
     "scikit-learn>=1.9.0",
 ]
+
+[project.scripts]
+train-soh = "bms_soh.train:main"
+
+
+[tool.uv]
+package = true
